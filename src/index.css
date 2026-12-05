@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-bg: 250 250 249;
+    --color-surface: 255 255 255;
+    --color-border: 228 228 231;
+    --color-text-primary: 24 24 27;
+    --color-text-secondary: 113 113 122;
+    --color-text-muted: 161 161 170;
+  }
+
+  .dark {
+    --color-bg: 10 10 10;
+    --color-surface: 24 24 27;
+    --color-border: 39 39 42;
+    --color-text-primary: 250 250 249;
+    --color-text-secondary: 161 161 170;
+    --color-text-muted: 113 113 122;
+  }
+
+  * {
+    @apply border-zinc-200 dark:border-zinc-800;
+  }
+
+  body {
+    @apply bg-stone-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-50 font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-zinc-300 dark:bg-zinc-700 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-zinc-400 dark:bg-zinc-600;
+  }
+}
+
+@layer components {
+  /* Markdown content styles */
+  .prose-memora {
+    @apply text-zinc-800 dark:text-zinc-200 leading-relaxed;
+  }
+  .prose-memora h1 { @apply text-2xl font-bold mt-6 mb-3 text-zinc-900 dark:text-zinc-50; }
+  .prose-memora h2 { @apply text-xl font-semibold mt-5 mb-2 text-zinc-900 dark:text-zinc-50; }
+  .prose-memora h3 { @apply text-lg font-semibold mt-4 mb-2 text-zinc-900 dark:text-zinc-50; }
+  .prose-memora p { @apply mb-3; }
+  .prose-memora ul { @apply list-disc pl-5 mb-3 space-y-1; }
+  .prose-memora ol { @apply list-decimal pl-5 mb-3 space-y-1; }
+  .prose-memora li { @apply text-zinc-700 dark:text-zinc-300; }
+  .prose-memora blockquote {
+    @apply border-l-2 border-accent-400 pl-4 italic text-zinc-500 dark:text-zinc-400 my-3;
+  }
+  .prose-memora code {
+    @apply font-mono text-sm bg-zinc-100 dark:bg-zinc-800 text-accent-700 dark:text-accent-300 px-1.5 py-0.5 rounded;
+  }
+  .prose-memora pre {
+    @apply bg-zinc-900 dark:bg-zinc-950 rounded-lg p-4 overflow-x-auto mb-4 border border-zinc-800;
+  }
+  .prose-memora pre code {
+    @apply bg-transparent text-zinc-100 p-0;
+  }
+  .prose-memora a {
+    @apply text-accent-600 dark:text-accent-400 underline underline-offset-2 hover:text-accent-700;
+  }
+  .prose-memora hr {
+    @apply border-zinc-200 dark:border-zinc-700 my-6;
+  }
+  .prose-memora strong { @apply font-semibold text-zinc-900 dark:text-zinc-50; }
+  .prose-memora table {
+    @apply w-full border-collapse mb-4 text-sm;
+  }
+  .prose-memora th {
+    @apply text-left px-3 py-2 bg-zinc-100 dark:bg-zinc-800 font-medium border border-zinc-200 dark:border-zinc-700;
+  }
+  .prose-memora td {
+    @apply px-3 py-2 border border-zinc-200 dark:border-zinc-700;
+  }
+}
+
+/* MD Editor overrides */
+.w-md-editor {
+  @apply !shadow-none !rounded-lg !border !border-zinc-200 dark:!border-zinc-700;
+  background-color: transparent !important;
+  color: #18181b !important;
+}
+.dark .w-md-editor {
+  color: #ffffff !important;
+  --color-fg-default: #ffffff;
+  --color-canvas-default: #18181b;
+}
+.w-md-editor-toolbar {
+  @apply !border-b !border-zinc-200 dark:!border-zinc-700 !bg-zinc-50 dark:!bg-zinc-900 !rounded-t-lg;
+}
+.w-md-editor-content {
+  @apply !bg-white dark:!bg-zinc-900;
+}
+.w-md-editor-text-pre > code,
+.w-md-editor-text-input,
+.w-md-editor-text {
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 13px !important;
+  line-height: 1.6 !important;
+}
+.w-md-editor-text-pre,
+.w-md-editor-text-pre > code {
+  color: #18181b !important;
+}
+.dark .w-md-editor-text-pre,
+.dark .w-md-editor-text-pre > code {
+  color: #ffffff !important;
+}
+.w-md-editor-text-input {
+  caret-color: #18181b !important;
+}
+.dark .w-md-editor-text-input {
+  caret-color: #ffffff !important;
+}
+.dark .w-md-editor-preview,
+.dark .wmde-markdown {
+  color: #ffffff !important;
+  background-color: transparent !important;
+}
+
+/* Transition defaults */
+.transition-default {
+  @apply transition-all duration-150 ease-out;
+}
